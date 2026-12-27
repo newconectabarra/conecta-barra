@@ -13,7 +13,8 @@ import { useColors } from "@/hooks/use-colors";
 import { ResidentAccessLoading, useResidentAccess } from "@/hooks/use-resident-access";
 import { trpc } from "@/lib/trpc";
 import { CATEGORY_LABELS as categoryLabels, STATUS_LABELS as statusLabels, requestProtocol, type RequestCategory } from "@/shared/categories";
-import { ProgressSteps } from "@/components/interactive";
+import { BeforeAfter, EmptyState, ProgressSteps, StarRating, Timeline } from "@/components/interactive";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SkeletonCard } from "@/components/ui-kit";
 import { SelectionField } from "@/components/selection-field";
 
@@ -22,7 +23,7 @@ const STEPS = ["received", "reviewing", "forwarded", "in_progress", "completed"]
 const FILTERS = [["all", "Todas"], ["open", "Em aberto"], ["completed", "Concluídas"]] as const;
 const PAGE_SIZE = 8;
 
-type Request = { id: number; category: string; fullAddress: string; neighborhood?: string | null; referencePoint: string | null; description: string; status: string; adminMessage?: string | null; createdAt: Date; updatedAt: Date };
+type Request = { photoUrl?: string|null; id: number; category: string; fullAddress: string; neighborhood?: string | null; referencePoint: string | null; description: string; status: string; adminMessage?: string | null; createdAt: Date; updatedAt: Date };
 
 const statusTone = (status: string, colors: ReturnType<typeof useColors>) =>
   ({ received: { bg: colors.primary + "18", fg: colors.primary }, reviewing: { bg: colors.warning + "22", fg: colors.warning }, forwarded: { bg: "#8B5CF618", fg: "#7C3AED" }, in_progress: { bg: "#0EA5E918", fg: "#0284C7" }, completed: { bg: colors.success + "22", fg: colors.success }, cancelled: { bg: colors.error + "20", fg: colors.error } }[status] ?? { bg: colors.surface, fg: colors.muted });
@@ -41,7 +42,7 @@ export default function RequestsScreen() {
   const [category, setCategory] = useState("other");
   const [address, setAddress] = useState("");
   const [referencePoint, setReferencePoint] = useState("");
-  const [description, setDescription] = useState("");
+  const [description, setDescription] = useState(""); const [ratings,setRatings]=useState<Record<number,number>>({}); useEffect(()=>{AsyncStorage.getItem("cb-ratings").then(v=>{if(v)setRatings(JSON.parse(v))}).catch(()=>{})},[]); const rate=(id:number,n:number)=>{const next={...ratings,[id]:n};setRatings(next);void AsyncStorage.setItem("cb-ratings",JSON.stringify(next));};
   const updateRequest = trpc.requests.updateMine.useMutation({
     onSuccess: async () => { setEditingId(null); await requests.refetch(); Alert.alert("Solicitação atualizada", "Suas informações foram salvas."); },
     onError: (error) => Alert.alert("Não foi possível salvar", error.message),
@@ -122,7 +123,7 @@ export default function RequestsScreen() {
 
               {step >= 0 && !isEditing && (
                 <View style={styles.stepper} accessibilityLabel={`Etapa ${step + 1} de ${STEPS.length}`}>
-                  <ProgressSteps step={step} total={STEPS.length} label={statusLabels[item.status] ?? item.status}/>
+                  <ProgressSteps step={step} total={STEPS.length} label={statusLabels[item.status] ?? item.status}/><Timeline step={step} labels={["Recebido","Em análise","Encaminhado","Equipe em ação","Concluído"]}/><BeforeAfter photoUrl={item.photoUrl} done={item.status==="completed"}/>{item.status==="completed"&&<View><Text style={{fontWeight:"900",color:colors.foreground}}>Como ficou o serviço?</Text><StarRating value={ratings[item.id]??0} onRate={(n)=>rate(item.id,n)}/></View>}
                 </View>
               )}
 
@@ -161,7 +162,7 @@ export default function RequestsScreen() {
           <View style={{ paddingHorizontal: 18 }}>
             {requests.isLoading ? <QueryState colors={colors} loading compact loadingText="Carregando solicitações…" />
               : requests.error ? <QueryState colors={colors} loading={false} error={requests.error} compact errorTitle="Não foi possível carregar suas solicitações" onRetry={() => void requests.refetch()} />
-              : <QueryState colors={colors} loading={false} empty compact emptyTitle="Nenhuma solicitação" emptyText={filter === "all" ? "Toque em “+ Nova” para pedir um reparo no seu bairro." : "Nada nesta categoria."} />}
+              : <EmptyState emoji="🛠️" title="Nenhuma solicitação" text="Peça um reparo e acompanhe cada etapa." action="+ Nova solicitação" onAction={()=>router.push("/request")}/>}
           </View>
         }
         ListFooterComponent={data.length > visibleData.length ? <Pressable accessibilityRole="button" onPress={() => setVisibleCount((count) => count + PAGE_SIZE)} style={[styles.loadMore, { borderColor: colors.primary, backgroundColor: colors.surface }]}><Text style={{ color: colors.primary, fontWeight: "900" }}>Carregar mais ({data.length - visibleData.length})</Text></Pressable> : null}

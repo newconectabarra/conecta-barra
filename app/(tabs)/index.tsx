@@ -11,7 +11,7 @@ import { IconSymbol } from "@/components/ui/icon-symbol";
 import { OfficialSocialLogo, type SocialNetwork } from "@/components/official-social-logo";
 import { QueryState } from "@/components/query-state";
 import { Reveal, SkeletonCard } from "@/components/ui-kit";
-import { EmptyState, OnboardingCard, ProgressSteps } from "@/components/interactive";
+import { EmptyState, NeighborhoodPulse, OnboardingCard, ProgressSteps, UrgentCarousel } from "@/components/interactive";
 import { LiveDateTime } from "@/components/live-date-time";
 import { clearUserInfo, removeSessionToken } from "@/lib/_core/auth";
 import { useColors } from "@/hooks/use-colors";
@@ -89,6 +89,8 @@ export default function HomeScreen() {
 {!authed && <Pressable onPress={()=>setOnboard((onboard+1)%3)}><OnboardingCard step={onboard}/></Pressable>}
           {blocked && <View style={[styles.notice, { backgroundColor: colors.error + "18", borderColor: colors.error }]}><Text style={{ color: colors.error, fontWeight: "900" }}>Cadastro bloqueado</Text><Text style={{ color: colors.foreground, fontSize: 13, marginTop: 2 }}>Procure a gestão do Conecta Barra para regularizar o acesso.</Text></View>}
 
+          <UrgentCarousel items={[...urgent,...latest].slice(0,5)} onPress={()=>router.push("/announcements")}/>
+          {authed&&approved&&<NeighborhoodPulse bairro={bairro} requests={requests.data??[]} onPress={(id)=>router.push({pathname:"/(tabs)/requests",params:{requestId:String(id)}})}/>}
           {urgent.map((item) => (
             <Pressable key={item.id} accessibilityRole="button" onPress={() => router.push("/announcements")} style={[styles.alert, { backgroundColor: colors.error + "14", borderColor: colors.error }]}>
               <IconSymbol name="exclamationmark.triangle.fill" size={26} color={colors.error} />
