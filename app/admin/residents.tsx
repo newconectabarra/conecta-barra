@@ -278,9 +278,9 @@ export default function ResidentsManagementScreen() {
               <Pressable accessibilityRole="button" disabled={adminCleanup.isPending} onPress={confirmAdminCleanup} style={({ pressed }) => [styles.adminWarnButton, { backgroundColor: colors.error }, pressed && styles.pressed, adminCleanup.isPending && styles.disabled]}><Text style={styles.actionText}>{adminCleanup.isPending ? "Removendo…" : `Remover ${counts.admins - 1} administrador(es) extra(s)`}</Text></Pressable>
             </View>}
             <View style={styles.summaryGrid}>
-              <View style={[styles.summaryCard, { backgroundColor: colors.primary + "12", borderColor: colors.primary + "28" }]}><Text style={[styles.summaryNumber, { color: colors.primary }]}>{counts.all}</Text><Text style={[styles.summaryLabel, { color: colors.foreground }]}>usuários</Text></View>
-              <View style={[styles.summaryCard, { backgroundColor: colors.warning + "12", borderColor: colors.warning + "28" }]}><Text style={[styles.summaryNumber, { color: colors.warning }]}>{counts.pending}</Text><Text style={[styles.summaryLabel, { color: colors.foreground }]}>pendentes</Text></View>
-              <View style={[styles.summaryCard, { backgroundColor: colors.success + "12", borderColor: colors.success + "28" }]}><Text style={[styles.summaryNumber, { color: colors.success }]}>{counts.approved}</Text><Text style={[styles.summaryLabel, { color: colors.foreground }]}>aprovados</Text></View>
+              <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.summaryNumber, { color: colors.primary }]}>{counts.all}</Text><Text style={[styles.summaryLabel, { color: colors.foreground }]}>usuários</Text></View>
+              <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.summaryNumber, { color: colors.warning }]}>{counts.pending}</Text><Text style={[styles.summaryLabel, { color: colors.foreground }]}>pendentes</Text></View>
+              <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.summaryNumber, { color: colors.success }]}>{counts.approved}</Text><Text style={[styles.summaryLabel, { color: colors.foreground }]}>aprovados</Text></View>
               <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.summaryNumber, { color: colors.foreground }]}>{counts.admins}</Text><Text style={[styles.summaryLabel, { color: colors.foreground }]}>administradores</Text></View>
             </View>
 
@@ -422,9 +422,9 @@ const styles = StyleSheet.create({
   sectionHeader: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginTop: 20, marginBottom: 9 },
   sectionTitle: { fontSize: 18, fontWeight: "900" },
   sectionHint: { fontSize: 11, fontWeight: "700" },
-  card: { borderWidth: 1, borderRadius: 18, marginBottom: 10, overflow: "hidden" },
-  cardTop: { minHeight: 82, flexDirection: "row", alignItems: "center", padding: 14 },
-  cardPressed: { opacity: 0.72 },
+  card: { shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2,  borderWidth: 1, borderRadius: 18, marginBottom: 10, overflow: "hidden" },
+  cardTop: { shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2,  minHeight: 82, flexDirection: "row", alignItems: "center", padding: 14 },
+  cardPressed: { shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2,  opacity: 0.72 },
   avatar: { width: 50, height: 50, borderRadius: 16, alignItems: "center", justifyContent: "center", overflow: "hidden", marginRight: 11 },
   avatarImage: { width: "100%", height: "100%" },
   avatarText: { color: "#FFFFFF", fontSize: 20, fontWeight: "900" },
@@ -436,7 +436,7 @@ const styles = StyleSheet.create({
   roleBadgeText: { fontSize: 9, fontWeight: "900" },
   statusBadge: { borderRadius: 999, paddingHorizontal: 7, paddingVertical: 4 },
   statusText: { fontSize: 9, fontWeight: "900" },
-  cardArrow: { width: 24, alignItems: "flex-end" },
+  cardArrow: { shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2,  width: 24, alignItems: "flex-end" },
   arrowText: { fontSize: 25, lineHeight: 25, fontWeight: "500" },
   quickInfo: { borderTopWidth: StyleSheet.hairlineWidth, flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 7, paddingHorizontal: 14, paddingVertical: 9 },
   quickLabel: { fontSize: 10, fontWeight: "800", textTransform: "uppercase" },

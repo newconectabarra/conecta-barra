@@ -7,7 +7,7 @@ import { ScreenContainer } from "@/components/screen-container";
 import { QueryState } from "@/components/query-state";
 import { useColors } from "@/hooks/use-colors";
 import { trpc } from "@/lib/trpc";
-import { SkeletonCard } from "@/components/ui-kit";
+import { FilterChips, SearchField, SkeletonCard, StatusPill } from "@/components/ui-kit";
 import { PageHeader } from "@/components/page-header";
 
 const labels: Record<string, string> = { event: "Evento", notice: "Aviso", urgent: "Urgente", general: "Geral", civil_defense: "Defesa Civil" };
@@ -18,6 +18,7 @@ export default function AnnouncementsScreen() {
   const focusedId = Number(params.announcementId);
   const listRef = useRef<FlatList>(null);
   const [activeLikeId, setActiveLikeId] = useState<number | null>(null);
+  const [q,setQ]=useState(""); const [cat,setCat]=useState("all");
   const [feedback, setFeedback] = useState<string | null>(null);
   const announcements = trpc.announcements.list.useQuery(undefined, {
     refetchInterval: 8_000,
@@ -40,7 +41,7 @@ export default function AnnouncementsScreen() {
       Alert.alert("Não foi possível atualizar a curtida", error.message);
     },
   });
-  const data = useMemo(() => announcements.data ?? [], [announcements.data]);
+  const allData = announcements.data ?? []; const data = useMemo(() => allData.filter(i=>(cat==="all"||i.category===cat)&&(!q||(i.title+i.content).toLowerCase().includes(q.toLowerCase()))), [announcements.data,q,cat]);
 
   useEffect(() => {
     if (!Number.isInteger(focusedId) || focusedId <= 0 || !data.length) return;
@@ -56,7 +57,7 @@ export default function AnnouncementsScreen() {
 <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
       <View style={[styles.syncHint, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.syncHintText, { color: colors.muted }]}>{announcements.dataUpdatedAt ? `Atualizado às ${new Date(announcements.dataUpdatedAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}` : "Sincronizando comunicados…"}</Text><Pressable accessibilityRole="button" accessibilityLabel="Atualizar comunicados" onPress={() => void announcements.refetch()} disabled={announcements.isFetching} style={({ pressed }) => [styles.syncButton, { borderColor: colors.primary }, pressed && styles.pressed, announcements.isFetching && styles.disabled]}><Text style={[styles.syncButtonText, { color: colors.primary }]}>{announcements.isFetching ? "…" : "Atualizar"}</Text></Pressable></View>
       {feedback && <Text accessibilityLiveRegion="polite" style={[styles.feedback, { color: colors.success, backgroundColor: colors.success + "14", borderColor: colors.success + "55" }]}>{feedback}</Text>}
-      <FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag"
+      <SearchField value={q} onChangeText={setQ} placeholder="Buscar comunicado…" /><View style={{height:10}}/><FilterChips options={[{value:"all",label:"Todos"},...Object.entries(labels).map(([value,label])=>({value,label}))]} value={cat} onChange={setCat} /><View style={{height:10}}/><FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag"
         ref={listRef}
         data={data}
         keyExtractor={(item) => String(item.id)}
@@ -71,7 +72,7 @@ export default function AnnouncementsScreen() {
               </View>
               <Text style={[styles.cardTitle, { color: colors.foreground }]}>{item.title}</Text>
               <Text style={[styles.cardText, { color: colors.muted }]}>{item.content}</Text>
-              <View style={[styles.reactionBox, { backgroundColor: colors.primary + "0B", borderColor: colors.primary + "30" }]}>
+              <View style={[styles.reactionBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                 <View style={styles.reactionCopy}>
                   <Text style={[styles.reactionTitle, { color: colors.foreground }]}>💙 Sua opinião importa</Text>
                   <Text style={[styles.reactionHint, { color: colors.muted }]}>Toque no botão para curtir este comunicado.</Text>
@@ -115,8 +116,8 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   category: { fontSize: 11, fontWeight: "900", textTransform: "uppercase" },
   date: { fontSize: 11 },
-  cardTitle: { fontSize: 17, fontWeight: "800", marginTop: 9 },
-  cardText: { fontSize: 14, lineHeight: 21, marginTop: 7 },
+  cardTitle: { shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2,  fontSize: 17, fontWeight: "800", marginTop: 9 },
+  cardText: { shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2,  fontSize: 14, lineHeight: 21, marginTop: 7 },
   reactionBox: { borderWidth: 1, borderRadius: 15, padding: 10, marginTop: 14, flexDirection: "row", alignItems: "center", gap: 10 },
   reactionCopy: { flex: 1 },
   reactionTitle: { fontSize: 12, fontWeight: "900" },

@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Image, Linking, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
-import { Reveal } from "@/components/ui-kit";
+import { FilterChips, Reveal, SearchField, SectionTitle } from "@/components/ui-kit";
 import { Pressable } from "@/components/pressable";
 import { StatusBar } from "expo-status-bar";
 import { GradientHeader } from "@/components/gradient-header";
@@ -25,6 +26,7 @@ type SocialChannel = {
 export default function PortalScreen() {
   const colors = useColors();
   const news = trpc.portal.news.useQuery(undefined, { staleTime: 60_000, refetchInterval: 5 * 60_000, refetchIntervalInBackground: false, retry: 1 });
+  const [q,setQ]=useState(""); const [tab,setTab]=useState("all");
   const social = trpc.social.get.useQuery();
   const channels: SocialChannel[] = [
     { label: "Portal oficial", url: social.data?.website, color: "#0B5FD8", icon: "globe" as const },
@@ -44,8 +46,8 @@ export default function PortalScreen() {
           <Text style={styles.sub}>Notícias, serviços e canais oficiais de Barra do Piraí.</Text>
         </GradientHeader>
 
-        <View style={styles.body}>
-          <View style={[styles.emergency, { backgroundColor: colors.error + "12", borderColor: colors.error }]}>
+        <View style={styles.body}><SearchField value={q} onChangeText={setQ} placeholder="Buscar serviço ou notícia…" /><FilterChips options={[{value:"all",label:"Tudo"},{value:"services",label:"Serviços"},{value:"news",label:"Notícias"},{value:"channels",label:"Canais"}]} value={tab} onChange={setTab} />
+          <View style={[styles.emergency, { backgroundColor: colors.surface, borderColor: colors.error }]}>
             <Text style={{ color: colors.error, fontWeight: "900", fontSize: 12, letterSpacing: 0.8 }}>EMERGÊNCIAS</Text>
             <View style={styles.emergencyRow}>
               {EMERGENCY_NUMBERS.map((e) => (
@@ -57,9 +59,9 @@ export default function PortalScreen() {
             </View>
           </View>
 
-          <Text style={[styles.section, { color: colors.foreground }]}>Serviços do portal</Text>
+          {(tab==="all"||tab==="services")&&<><SectionTitle title="Serviços do portal" />
           <View style={styles.grid}>
-            {PORTAL_SERVICES.map((s, index) => (
+            {PORTAL_SERVICES.filter(s=>!q||(s.title+s.subtitle).toLowerCase().includes(q.toLowerCase())).map((s, index) => (
               <Reveal key={s.key} delay={index * 50} style={{ width: "48%" }}>
               <Pressable accessibilityRole="link" accessibilityLabel={s.title} onPress={() => open(s.url)} style={({ pressed }) => [styles.service, { backgroundColor: colors.surface, borderColor: colors.border }, pressed && { opacity: 0.8 }]}>
                 <View style={[styles.serviceIcon, { backgroundColor: colors.primary + "16" }]}><IconSymbol name={s.icon as never} size={22} color={colors.primary} /></View>
@@ -70,13 +72,13 @@ export default function PortalScreen() {
             ))}
           </View>
 
-          <View style={styles.sectionRow}>
+          </>}{(tab==="all"||tab==="news")&&<><View style={styles.sectionRow}>
             <Text style={[styles.section, { color: colors.foreground }]}>Notícias locais</Text>
             <Pressable onPress={() => open(`${PORTAL_BASE}/todas-as-noticias`)}><Text style={{ color: colors.primary, fontWeight: "800" }}>Ver todas</Text></Pressable>
           </View>
           {news.isLoading ? <QueryState colors={colors} loading compact loadingText="Buscando notícias no portal…" /> : (news.data ?? []).length === 0 ? (
             <Pressable onPress={() => open(`${PORTAL_BASE}/todas-as-noticias`)} style={[styles.newsEmpty, { borderColor: colors.primary }]}><Text style={{ color: colors.primary, fontWeight: "900" }}>Abrir notícias no portal oficial</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>Não foi possível carregar a lista agora.</Text></Pressable>
-          ) : (news.data ?? []).map((item) => (
+          ) : (news.data ?? []).filter(item=>!q||item.title.toLowerCase().includes(q.toLowerCase())).map((item) => (
             <Pressable key={item.id} accessibilityRole="link" onPress={() => open(item.url)} style={({ pressed }) => [styles.news, { backgroundColor: colors.surface, borderColor: colors.border }, pressed && { opacity: 0.85 }]}>
               {item.imageUrl ? <Image source={{ uri: item.imageUrl }} style={styles.newsImg} resizeMode="cover" /> : null}
               <View style={{ flex: 1, gap: 4 }}>
@@ -86,7 +88,7 @@ export default function PortalScreen() {
             </Pressable>
           ))}
 
-          <Text style={[styles.section, { color: colors.foreground }]}>Canais oficiais</Text>
+          </>}{(tab==="all"||tab==="channels")&&<><SectionTitle title="Canais oficiais" />
           <View style={styles.channels}>
             {channels.map((c) => (
               <Pressable key={c.label} accessibilityRole="link" accessibilityLabel={`Abrir ${c.label} oficial`} onPress={() => open(c.url!)} style={[styles.channel, { backgroundColor: colors.surface, borderColor: c.color }]}>
@@ -101,7 +103,7 @@ export default function PortalScreen() {
             <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 19 }}>{OFFICIAL_CONTACT.address}</Text>
             <Pressable onPress={() => open(`tel:${OFFICIAL_CONTACT.phoneDial}`)}><Text style={{ color: colors.primary, fontWeight: "900" }}>📞 {OFFICIAL_CONTACT.phone}</Text></Pressable>
           </View>
-          <Text style={{ color: colors.muted, fontSize: 11, textAlign: "center", lineHeight: 16 }}>Conecta Barra reúne links e conteúdos públicos do portal local. Fonte: barradopirai.rj.gov.br</Text>
+          </>}<Text style={{ color: colors.muted, fontSize: 11, textAlign: "center", lineHeight: 16 }}>Conecta Barra reúne links e conteúdos públicos do portal local. Fonte: barradopirai.rj.gov.br</Text>
         </View>
       </ScrollView>
     </View>

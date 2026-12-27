@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 30, lineHeight: 36, fontWeight: "900" },
   subtitle: { fontSize: 14, lineHeight: 20, marginBottom: 8 },
   card: { borderWidth: 1, borderRadius: 20, padding: 15, flexDirection: "row", alignItems: "center", gap: 12, shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
-  cardCopy: { flex: 1 },
+  cardCopy: { shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2,  flex: 1 },
   address: { fontSize: 15, fontWeight: "900" },
   description: { fontSize: 12, lineHeight: 17, marginTop: 5 },
   status: { fontSize: 12, fontWeight: "800", marginTop: 8 },

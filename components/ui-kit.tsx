@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Animated, Easing, StyleSheet, Text, View, type DimensionValue, type StyleProp, type ViewStyle } from "react-native";
+import { Animated, Easing, ScrollView, StyleSheet, Text, TextInput, View, type DimensionValue, type StyleProp, type ViewStyle } from "react-native";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 
@@ -57,3 +57,12 @@ export function IconBadge({ name, color, size = 56 }: { name: React.ComponentPro
 const styles = StyleSheet.create({
   skeletonCard: { flexDirection: "row", gap: 12, alignItems: "center", borderWidth: 1, borderRadius: 22, padding: 14, shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
 });
+
+/** Design system aprovado: card branco, borda fina, cor só em ícone/status/número. */
+export const cardShadow={shadowColor:"#0B3B8C",shadowOpacity:0.08,shadowRadius:14,shadowOffset:{width:0,height:5},elevation:2} as const;
+export function DsCard({children,style}:any){const c=useColors();return <View style={[{backgroundColor:c.surface,borderColor:c.border,borderWidth:1,borderRadius:22,padding:16,...cardShadow},style]}>{children}</View>}
+export function SectionTitle({title,action,onAction}:any){const c=useColors();return <View style={{flexDirection:"row",justifyContent:"space-between",alignItems:"center",marginTop:6}}><Text style={{fontSize:18,fontWeight:"900",color:c.foreground}}>{title}</Text>{action?<Text onPress={onAction} style={{color:c.primary,fontWeight:"800"}}>{action}</Text>:null}</View>}
+export function FilterChips({options,value,onChange}:any){const c=useColors();return <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:8,paddingVertical:2}}>{options.map((o:any)=>{const v=typeof o==="string"?o:o.value,l=typeof o==="string"?o:o.label,a=value===v;return <Text key={v} onPress={()=>onChange(v)} accessibilityRole="button" accessibilityState={{selected:a}} style={{overflow:"hidden",borderRadius:999,borderWidth:1,borderColor:a?c.primary:c.border,backgroundColor:a?c.primary:c.surface,color:a?"#FFFFFF":c.foreground,fontWeight:"800",fontSize:13,paddingHorizontal:14,paddingVertical:9}}>{l}</Text>})}</ScrollView>}
+export function SearchField({value,onChangeText,placeholder="Buscar…"}:any){const c=useColors();return <View style={{flexDirection:"row",alignItems:"center",gap:8,backgroundColor:c.surface,borderColor:c.border,borderWidth:1,borderRadius:16,paddingHorizontal:14,minHeight:50,...cardShadow}}><Text style={{color:c.muted,fontSize:16}}>⌕</Text><TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={c.muted} returnKeyType="search" style={{flex:1,color:c.foreground,fontSize:15,minHeight:48}}/>{value?<Text onPress={()=>onChangeText("")} style={{color:c.primary,fontWeight:"900",padding:6}}>✕</Text>:null}</View>}
+export function StatusPill({label,color}:any){const c=useColors();const col=color??c.primary;return <Text style={{overflow:"hidden",alignSelf:"flex-start",borderRadius:999,backgroundColor:col+"16",color:col,fontWeight:"900",fontSize:11,paddingHorizontal:10,paddingVertical:5}}>{label}</Text>}
+export function KpiCard({value,label,color}:any){const c=useColors();return <DsCard style={{flex:1,padding:14}}><Text style={{fontSize:26,fontWeight:"900",color:color??c.primary}}>{value}</Text><Text style={{fontSize:12,fontWeight:"800",color:c.muted,marginTop:2}}>{label}</Text></DsCard>}

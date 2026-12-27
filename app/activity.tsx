@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { FlatList, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { Pressable } from "@/components/pressable";
 import { router } from "expo-router";
@@ -8,6 +8,8 @@ import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 import { trpc } from "@/lib/trpc";
 import { PageHeader } from "@/components/page-header";
+import { FilterChips, SearchField } from "@/components/ui-kit";
+
 
 const categoryLabels: Record<string, string> = {
   lighting: "Iluminação",
@@ -117,6 +119,7 @@ export default function ActivityScreen() {
     ].sort((a, b) => b.date.getTime() - a.date.getTime());
   }, [activity.data?.requests, activity.data?.updates, announcements.data, colors.primary]);
 
+  const [q,setQ]=useState(""); const [kind,setKind]=useState("all"); const visible=timeline.filter(i=>(kind==="all"||i.kind===kind)&&(!q||(i.title+i.body).toLowerCase().includes(q.toLowerCase())));
   const refresh = async () => {
     if (me.error || !userId) {
       await me.refetch();
@@ -133,7 +136,7 @@ export default function ActivityScreen() {
 <PageHeader kicker="LINHA DO TEMPO" title="Minha atividade" subtitle="Tudo o que você enviou e recebeu." />
 <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
       <FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag"
-        data={timeline}
+        data={visible}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
@@ -142,12 +145,12 @@ export default function ActivityScreen() {
           <View>
             <Text style={[styles.intro, { color: colors.muted }]}>Acompanhe o que foi enviado, atualizado e comunicado pela gestão.</Text>
             <View style={styles.statsRow}>
-              <View style={[styles.statCard, { backgroundColor: colors.primary + "12", borderColor: colors.primary + "44" }]}><Text style={[styles.statValue, { color: colors.primary }]}>{requests.length}</Text><Text style={[styles.statLabel, { color: colors.muted }]}>Solicitações</Text></View>
-              <View style={[styles.statCard, { backgroundColor: colors.warning + "16", borderColor: colors.warning + "55" }]}><Text style={[styles.statValue, { color: colors.warning }]}>{activeCount}</Text><Text style={[styles.statLabel, { color: colors.muted }]}>Em acompanhamento</Text></View>
-              <View style={[styles.statCard, { backgroundColor: colors.success + "16", borderColor: colors.success + "55" }]}><Text style={[styles.statValue, { color: colors.success }]}>{completedCount}</Text><Text style={[styles.statLabel, { color: colors.muted }]}>Concluídas</Text></View>
+              <View style={[styles.statCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.statValue, { color: colors.primary }]}>{requests.length}</Text><Text style={[styles.statLabel, { color: colors.muted }]}>Solicitações</Text></View>
+              <View style={[styles.statCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.statValue, { color: colors.warning }]}>{activeCount}</Text><Text style={[styles.statLabel, { color: colors.muted }]}>Em acompanhamento</Text></View>
+              <View style={[styles.statCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.statValue, { color: colors.success }]}>{completedCount}</Text><Text style={[styles.statLabel, { color: colors.muted }]}>Concluídas</Text></View>
             </View>
             <View style={[styles.notice, { backgroundColor: colors.surface, borderColor: colors.border }]}><IconSymbol name="bell.fill" size={19} color={colors.primary} /><Text style={[styles.noticeText, { color: colors.foreground }]}>{unreadCount ? `${unreadCount} aviso(s) não lido(s) na sua central.` : "Você está em dia com a central de avisos."}</Text></View>
-            <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Linha do tempo</Text>
+            <SearchField value={q} onChangeText={setQ} placeholder="Buscar na atividade…" /><View style={{height:10}}/><FilterChips options={[{value:"all",label:"Tudo"},{value:"request",label:"Solicitações"},{value:"status",label:"Atualizações"},{value:"announcement",label:"Comunicados"}]} value={kind} onChange={setKind} /><Text style={[styles.sectionTitle, { color: colors.foreground }]}>Linha do tempo</Text>
           </View>
         }
         renderItem={({ item }) => (
