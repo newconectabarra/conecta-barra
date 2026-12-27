@@ -37,7 +37,7 @@ export default function PortalScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <StatusBar style="light" />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }} refreshControl={<RefreshControl refreshing={news.isRefetching} onRefresh={() => void news.refetch()} tintColor={colors.primary} />}>
+      <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }} refreshControl={<RefreshControl refreshing={news.isRefetching} onRefresh={() => void news.refetch()} tintColor={colors.primary} />}>
         <GradientHeader minHeight={130}>
           <PrefeituraBadge light />
           <Text style={styles.title}>Portal local em um toque</Text>

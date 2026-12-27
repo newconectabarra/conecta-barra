@@ -176,7 +176,7 @@ export default function AdminDashboard() {
         <Text style={{ color: "#FFFFFF", fontSize: 26, fontWeight: "900", letterSpacing: -0.4 }}>Conecta Barra</Text>
         <Text style={{ color: "#DDF0FF", fontSize: 14, marginTop: 4 }}>{bairro ? `Filtrando pelo bairro ${bairro}` : "Visão geral da cidade"}</Text>
       </GradientHeader>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, { paddingHorizontal: 20, paddingTop: 14 }]}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, { paddingHorizontal: 20, paddingTop: 14 }]} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag">
         <View style={styles.header}>
 
           <View style={styles.headerActions}>
@@ -221,7 +221,7 @@ export default function AdminDashboard() {
               { label: "Avisos não lidos", value: adminSummary.data?.unreadNotifications ?? 0, color: colors.error, kind: "unread_notifications" as DetailKind },
               { label: "E-mails com falha", value: adminSummary.data?.email.failed ?? 0, color: adminSummary.data?.email.failed ? colors.error : colors.success, kind: "email_failures" as DetailKind },
             ].map((item) => (
-              <Pressable key={item.label} accessibilityRole="button" accessibilityLabel={`${item.label}: ${item.value}. Toque para ver os detalhes`} onPress={() => setDetail(item.kind)} style={({ pressed }) => [styles.adminSummaryItem, { backgroundColor: item.color + "12" }, pressed && styles.pressed]}>
+              <Pressable key={item.label} accessibilityRole="button" accessibilityLabel={`${item.label}: ${item.value}. Toque para ver os detalhes`} onPress={() => setDetail(item.kind)} style={({ pressed }) => [styles.adminSummaryItem, { backgroundColor: colors.surface, borderColor: colors.border }, pressed && styles.pressed]}>
                 <Text style={[styles.adminSummaryValue, { color: item.color }]}>{item.value}</Text>
                 <Text style={styles.adminSummaryLabel}>{item.label} ›</Text>
               </Pressable>
@@ -241,7 +241,7 @@ export default function AdminDashboard() {
           )}
         </View>
 
-        <View style={[styles.pushTestCard, { backgroundColor: "#F1F7FF", borderColor: "#111827" }]}>
+        <View style={[styles.pushTestCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={styles.pushTestCopy}>
             <Text style={[styles.pushTestTitle, { color: colors.foreground }]}>Diagnóstico de notificações</Text>
             <Text style={[styles.pushTestSubtitle, { color: colors.muted }]}>Envie um alerta real para o aparelho do administrador e confirme o funcionamento do push.</Text>
@@ -258,10 +258,10 @@ export default function AdminDashboard() {
         </View>
         <View style={styles.metrics}>
           {metrics.map((metric) => (
-              <Pressable key={metric.label} accessibilityRole="button" accessibilityLabel={`${metric.label}: ${metric.value}. Toque para ver as solicitações`} onPress={() => setDetail(metric.kind)} style={({ pressed }) => [styles.metric, { backgroundColor: toneColor(metric.tone) }, pressed && styles.pressed]}>
-              <View style={[styles.metricIcon, { backgroundColor: "#FFFFFF30" }]}><IconSymbol name={metric.icon} size={19} color="#FFFFFF" /></View>
-              <Text style={[styles.metricValue, { color: "#FFFFFF" }]}><AnimatedCounter value={Number(metric.value)||0} color="#FFFFFF"/></Text>
-              <Text style={[styles.metricLabel, { color: "#FFFFFF" }]}>{metric.label} ›</Text>
+              <Pressable key={metric.label} accessibilityRole="button" accessibilityLabel={`${metric.label}: ${metric.value}. Toque para ver as solicitações`} onPress={() => setDetail(metric.kind)} style={({ pressed }) => [styles.metric, { backgroundColor: colors.surface, borderColor: colors.border }, pressed && styles.pressed]}>
+              <View style={[styles.metricIcon, { backgroundColor: toneColor(metric.tone) + "18" }]}><IconSymbol name={metric.icon} size={19} color={toneColor(metric.tone)} /></View>
+              <Text style={[styles.metricValue, { color: colors.foreground }]}><AnimatedCounter value={Number(metric.value)||0} color={colors.foreground}/></Text>
+              <Text style={[styles.metricLabel, { color: colors.muted }]}>{metric.label} ›</Text>
             </Pressable>
           ))}
         </View>
@@ -318,7 +318,7 @@ export default function AdminDashboard() {
         </View></SwipeModeration>; })}{filteredRows.length === 0 && <Text style={[styles.queuePlace, { color: colors.muted }]}>{requestRows.length === 0 ? "Nenhuma solicitação cadastrada." : "Nenhuma solicitação corresponde aos filtros."}</Text>}{filteredRows.length > visibleRows.length && <Pressable accessibilityRole="button" onPress={() => setQueueLimit((limit) => limit + QUEUE_PAGE_SIZE)} style={({ pressed }) => [styles.loadMoreQueue, { borderColor: colors.primary, backgroundColor: colors.surface }, pressed && styles.pressed]}><Text style={{ color: colors.primary, fontWeight: "900" }}>Carregar mais ({filteredRows.length - visibleRows.length})</Text></Pressable>}</>}
         <View style={styles.actionCardsSection}><Text style={[styles.sectionTitle, { color: colors.foreground }]}>Ações rápidas</Text><View style={styles.actionCards}>{[
           ["drop.fill", "Acompanhar atendimentos de água", () => router.push("/admin/water-shortage"), colors.primary], ["megaphone.fill", "Gerar relatório de falta de água", exportWaterShortagePdf, colors.warning], ["megaphone.fill", "Criar comunicado", () => router.push("/admin/announcements"), colors.primary], ["person.3.fill", "Abrir painel de usuários", () => router.push("/admin/residents"), colors.success], ["lightbulb.fill", "Ver sugestões recebidas", () => router.push("/admin/suggestions"), colors.warning], ["clock.fill", "Ver histórico administrativo", () => router.push("/admin/audit" as never), colors.primary], ["chart.bar.fill", "Relatórios CSV e PDF", () => router.push("/admin/reports" as never), colors.success], ["lock.fill", "Sessões e segurança", () => router.push("/admin/security" as never), colors.error], ["externaldrive.fill", "Backup e restauração", () => router.push("/admin/backup" as never), colors.success], ["textformat.size", "Acessibilidade e tamanho do texto", () => router.push("/accessibility" as never), colors.primary], ["link", "Configurar Instagram, Facebook e WhatsApp", () => router.push("/admin/social-links"), colors.warning],
-        ].map(([icon, label, onPress, color]) => <Pressable key={String(label)} accessibilityRole="button" onPress={onPress as () => void} style={({ pressed }) => [styles.actionCard, { backgroundColor: `${String(color)}18`, borderColor: `${String(color)}45` }, pressed && styles.pressed]}><View style={[styles.actionCardIcon, { backgroundColor: `${String(color)}20` }]}><IconSymbol name={icon as never} size={20} color={String(color)} /></View><Text style={styles.actionCardText}>{String(label)}</Text></Pressable>)}</View></View>
+        ].map(([icon, label, onPress, color]) => <Pressable key={String(label)} accessibilityRole="button" onPress={onPress as () => void} style={({ pressed }) => [styles.actionCard, { backgroundColor: colors.surface, borderColor: colors.border }, pressed && styles.pressed]}><View style={styles.actionCardTop}><View style={[styles.actionCardIcon, { backgroundColor: `${String(color)}18` }]}><IconSymbol name={icon as never} size={20} color={String(color)} /></View><Text style={[styles.actionCardChevron,{color:colors.muted}]}>›</Text></View><Text style={[styles.actionCardText,{color:colors.foreground}]}>{String(label)}</Text></Pressable>)}</View></View>
       </ScrollView>
 
       <AdminDetailSheet
@@ -393,9 +393,9 @@ const styles = StyleSheet.create({
   heroLogo: { width: 52, height: 52, borderRadius: 12 },
   sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
   sectionTitle: { fontSize: 18, fontWeight: "900" },
-  adminSummaryCard: { borderWidth: 0, borderRadius: 21, padding: 14, marginBottom: 2, shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
+  adminSummaryCard: { borderWidth: 1, borderRadius: 21, padding: 14, marginBottom: 2, shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
   adminSummaryGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  adminSummaryItem: { width: "48%", minHeight: 72, borderWidth: 0, borderRadius: 14, padding: 10, justifyContent: "center" },
+  adminSummaryItem: { width: "48%", minHeight: 72, borderWidth: 1, borderRadius: 14, padding: 10, justifyContent: "center" },
   adminSummaryValue: { fontSize: 23, lineHeight: 27, fontWeight: "900" },
   adminSummaryLabel: { fontSize: 11, lineHeight: 15, marginTop: 3, fontWeight: "900", color: "#000000" },
   emailLogBox: { borderTopWidth: 1, marginTop: 14, paddingTop: 12 },
@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
   filterSummary: { fontSize: 12, fontWeight: "900", color: "#000000" },
   filterLabel: { fontSize: 11, fontWeight: "900", color: "#000000", marginTop: -9 },
   metrics: { flexDirection: "row", gap: 10 },
-  metric: { flex: 1, borderRadius: 20, borderWidth: 0, padding: 14, shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
+  metric: { flex: 1, borderRadius: 20, borderWidth: 1, padding: 14, shadowColor: "#0B3B8C", shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
   metricIcon: { width: 34, height: 34, borderRadius: 11, alignItems: "center", justifyContent: "center", marginBottom: 10 },
   metricValue: { fontSize: 27, lineHeight: 32, fontWeight: "900" },
   metricLabel: { fontSize: 11, marginTop: 3, fontWeight: "900", color: "#000000" },
@@ -472,9 +472,9 @@ const styles = StyleSheet.create({
   overdueArrow: { fontSize: 27, fontWeight: "700" },
   actionCardsSection: { gap: 10, paddingTop: 6 },
   actionCards: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  actionCard: { width: "48.5%", minHeight: 76, borderRadius: 14, borderWidth: 1.5, padding: 10, justifyContent: "center", gap: 7, shadowColor: "#0B3B8C", shadowOpacity: 0.07, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
-  actionCardIcon: { width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center" },
-  actionCardText: { color: "#111827", fontSize: 11, lineHeight: 15, fontWeight: "900" },
+  actionCard: { width: "48.5%", minHeight: 96, borderRadius: 18, borderWidth: 1, padding: 10, justifyContent: "center", gap: 7, shadowColor: "#0B3B8C", shadowOpacity: 0.07, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  actionCardTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" }, actionCardChevron: { fontSize: 22, fontWeight: "700" }, actionCardIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
+  actionCardText: { fontSize: 13, lineHeight: 17, fontWeight: "900" },
   disabled: { opacity: 0.5 },
   pressed: { opacity: 0.75, transform: [{ scale: 0.985 }] },
 });

@@ -21,7 +21,7 @@ export default function AdminWaterShortageScreen() {
 
   return (
     <ScreenContainer className="px-0 pt-0" edges={["left", "right", "bottom"]} containerClassName="bg-background"><PageHeader kicker="CONTROLE DE ATENDIMENTO" title="Falta de água" subtitle="Marque quem já foi atendido." /><View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {query.isLoading ? <QueryState colors={colors} loading compact loadingText="Carregando registros…" /> : query.error ? <QueryState colors={colors} loading={false} error={query.error} compact errorTitle="Não foi possível carregar os registros" onRetry={() => void query.refetch()} /> : rows.map((item) => {
           const attended = Boolean(item.waterAttendedAt);
           return (

@@ -47,7 +47,7 @@ export default function ConfigurationScreen() {
     <ScreenContainer className="px-0 pt-0" edges={["left", "right", "bottom"]}>
 <PageHeader kicker="PERSONALIZAÇÃO" title="Configuração" subtitle="Avisos, tema e acessibilidade do Conecta Barra." />
 <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+      <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
 
         <View style={[styles.sectionCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={styles.sectionHeader}>

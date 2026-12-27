@@ -38,7 +38,7 @@ export default function ForgotPasswordScreen() {
   const busy = request.isPending || reset.isPending;
 
   return <ScreenContainer className="px-5 pt-5" edges={["top", "left", "right", "bottom"]}>
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : "height"} keyboardVerticalOffset={Platform.OS === "ios" ? 12 : 0}>
+    <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={Platform.OS === "ios" ? 12 : 0}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
         <Pressable accessibilityRole="button" accessibilityLabel="Voltar ao login" onPress={() => router.replace("/login")} style={({ pressed }) => [styles.back, { borderColor: colors.primary }, pressed && styles.pressed]}><Text style={[styles.backText, { color: colors.primary }]}>‹ Voltar ao login</Text></Pressable>
         <View style={styles.heading}><Text style={[styles.eyebrow, { color: colors.primary }]}>RECUPERAÇÃO DE ACESSO</Text><Text style={[styles.title, { color: colors.foreground }]}>Esqueci minha senha</Text><Text style={[styles.subtitle, { color: colors.muted }]}>Enviaremos um código temporário para o e-mail associado ao seu usuário.</Text></View>

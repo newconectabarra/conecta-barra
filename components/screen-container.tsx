@@ -63,8 +63,8 @@ export function ScreenContainer({
       >
         <KeyboardAvoidingView
           style={{ flex: 1 }}
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-          keyboardVerticalOffset={Platform.OS === "ios" ? 8 : 24}
+          behavior="padding"
+          keyboardVerticalOffset={0}
         >
           <View className={cn("flex-1", className)}>{children}</View>
         </KeyboardAvoidingView>

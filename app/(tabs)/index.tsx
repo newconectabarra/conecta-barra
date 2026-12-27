@@ -63,7 +63,7 @@ export default function HomeScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <StatusBar style="light" />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }} refreshControl={<RefreshControl refreshing={me.isRefetching} onRefresh={refresh} tintColor={colors.primary} />}>
+      <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }} refreshControl={<RefreshControl refreshing={me.isRefetching} onRefresh={refresh} tintColor={colors.primary} />}>
         <GradientHeader>
           <View style={styles.topRow}>
             <PrefeituraBadge light compact />

@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert, Modal, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Alert, Modal, KeyboardAvoidingView, ScrollView, StyleSheet, Text, View } from "react-native";
 import { TextInput } from "@/components/text-input";
 import { Pressable } from "@/components/pressable";
 import { router } from "expo-router";
@@ -19,7 +19,7 @@ export default function BackupScreen() {
   const askRestore = (id: number) => { setConfirmation(""); setRestoreId(id); };
   const confirmRestore = () => { if (restoreId === null) return; if (confirmation.trim() !== "RESTAURAR CONECTA") { Alert.alert("Restauração cancelada", "Digite exatamente RESTAURAR CONECTA para continuar."); return; } const id = restoreId; setRestoreId(null); restore.mutate({ id, confirmation: "RESTAURAR CONECTA" }); };
   return <ScreenContainer className="px-0 pt-0" edges={["left", "right", "bottom"]} containerClassName="bg-background"><PageHeader kicker="DADOS DO CONECTA BARRA" title="Backup e restauração" subtitle="Crie uma cópia antes de mudanças importantes." /><View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
-    <ScrollView contentContainerStyle={styles.content}>
+    <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" contentContainerStyle={styles.content}>
       <Pressable accessibilityRole="button" accessibilityLabel="Criar backup agora" onPress={createBackup} style={({ pressed }) => [styles.primary, { backgroundColor: colors.primary }, pressed && styles.pressed]}><Text style={styles.primaryText}>{create.isPending ? "Criando backup…" : "Criar backup agora"}</Text></Pressable>
       {create.error && <Text style={[styles.error, { color: colors.error }]}>{create.error.message}</Text>}
       {backups.isLoading && <Text style={[styles.state, { color: colors.muted }]}>Carregando backups…</Text>}
@@ -33,7 +33,7 @@ export default function BackupScreen() {
       {!backups.isLoading && !backups.error && (backups.data ?? []).length === 0 && <Text style={[styles.state, { color: colors.muted }]}>Nenhum backup criado ainda.</Text>}
     </ScrollView>
     <Modal visible={restoreId !== null} transparent animationType="fade" onRequestClose={() => setRestoreId(null)}>
-      <View style={styles.modalBackdrop}><View style={[styles.modalCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.modalTitle, { color: colors.foreground }]}>Confirmar restauração</Text><Text style={[styles.modalText, { color: colors.muted }]}>Esta ação substitui os dados atuais. Digite RESTAURAR CONECTA para confirmar.</Text><TextInput autoCapitalize="characters" value={confirmation} onChangeText={setConfirmation} placeholder="RESTAURAR CONECTA" placeholderTextColor={colors.muted} accessibilityLabel="Texto de confirmação da restauração" style={[styles.input, { color: colors.foreground, borderColor: colors.border }]} /><View style={styles.modalActions}><Pressable onPress={() => setRestoreId(null)} style={[styles.modalButton, { borderColor: colors.border }]}><Text style={[styles.modalButtonText, { color: colors.foreground }]}>Cancelar</Text></Pressable><Pressable onPress={confirmRestore} disabled={restore.isPending} style={[styles.modalButton, { backgroundColor: colors.error, borderColor: colors.error }]}><Text style={styles.modalButtonTextLight}>{restore.isPending ? "Restaurando…" : "Confirmar"}</Text></Pressable></View></View></View>
+      <KeyboardAvoidingView behavior="padding" style={styles.modalBackdrop}><View style={[styles.modalCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.modalTitle, { color: colors.foreground }]}>Confirmar restauração</Text><Text style={[styles.modalText, { color: colors.muted }]}>Esta ação substitui os dados atuais. Digite RESTAURAR CONECTA para confirmar.</Text><TextInput autoCapitalize="characters" value={confirmation} onChangeText={setConfirmation} placeholder="RESTAURAR CONECTA" placeholderTextColor={colors.muted} accessibilityLabel="Texto de confirmação da restauração" style={[styles.input, { color: colors.foreground, borderColor: colors.border }]} /><View style={styles.modalActions}><Pressable onPress={() => setRestoreId(null)} style={[styles.modalButton, { borderColor: colors.border }]}><Text style={[styles.modalButtonText, { color: colors.foreground }]}>Cancelar</Text></Pressable><Pressable onPress={confirmRestore} disabled={restore.isPending} style={[styles.modalButton, { backgroundColor: colors.error, borderColor: colors.error }]}><Text style={styles.modalButtonTextLight}>{restore.isPending ? "Restaurando…" : "Confirmar"}</Text></Pressable></View></View></KeyboardAvoidingView>
     </Modal>
   </View></ScreenContainer>;
 }

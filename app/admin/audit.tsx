@@ -73,7 +73,7 @@ export default function AdminAuditScreen() {
 
   return (
     <ScreenContainer className="px-0 pt-0" edges={["left", "right", "bottom"]}><PageHeader kicker="SEGURANÇA E TRANSPARÊNCIA" title="Histórico administrativo" subtitle="Alterações importantes feitas no painel." /><View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag"
         data={rows}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={styles.content}

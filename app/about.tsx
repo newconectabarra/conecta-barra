@@ -23,7 +23,7 @@ export default function AboutScreen() {
   return (
     <ScreenContainer className="px-0 pt-0" edges={["left", "right", "bottom"]}>
       <PageHeader kicker="INSTITUCIONAL" title="Sobre o Conecta Barra" subtitle="Informação e participação local." />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, { paddingHorizontal: 20, paddingTop: 14 }]}>
+      <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, { paddingHorizontal: 20, paddingTop: 14 }]}>
 
         <View style={[styles.hero, { backgroundColor: colors.primary }]}>
           <Text style={styles.eyebrow}>Conecta Barra</Text>

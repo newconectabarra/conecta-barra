@@ -256,7 +256,7 @@ export default function ResidentsManagementScreen() {
 
   return (
     <ScreenContainer className="px-0 pt-0" edges={["left", "right", "bottom"]}><PageHeader kicker="CONTROLE ADMINISTRATIVO" title="Painel de usuários" subtitle="Cadastros, aprovações e acesso dos moradores." /><View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag"
         data={listRows}
         keyExtractor={(row) => row.key}
         contentContainerStyle={styles.listContent}

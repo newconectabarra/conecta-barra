@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Modal, ScrollView, StyleSheet, Text, View } from "react-native";
+import { KeyboardAvoidingView, Modal, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Pressable } from "@/components/pressable";
 import { useColors } from "@/hooks/use-colors";
 
@@ -11,7 +11,7 @@ export function AdminDetailSheet({ visible, title, subtitle, onClose, children }
   const colors = useColors();
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose} statusBarTranslucent>
-      <View style={styles.backdrop}>
+      <KeyboardAvoidingView behavior="padding" style={styles.backdrop}>
         <Pressable accessibilityRole="button" accessibilityLabel="Fechar detalhes" style={styles.dismiss} onPress={onClose} />
         <View style={[styles.sheet, { backgroundColor: colors.background, borderColor: colors.border }]}>
           <View style={[styles.grabber, { backgroundColor: colors.border }]} />
@@ -24,9 +24,9 @@ export function AdminDetailSheet({ visible, title, subtitle, onClose, children }
               <Text style={[styles.closeText, { color: colors.primary }]}>Fechar</Text>
             </Pressable>
           </View>
-          <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+          <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag">{children}</ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 12, lineHeight: 17, marginTop: 3 },
   close: { minHeight: 40, borderRadius: 12, paddingHorizontal: 14, alignItems: "center", justifyContent: "center" },
   closeText: { fontSize: 13, fontWeight: "900" },
-  body: { paddingHorizontal: 18, paddingBottom: 34, gap: 9 },
+  body: { paddingHorizontal: 18, paddingBottom: 120, gap: 9 },
   row: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: 16, padding: 12, minHeight: 56 },
   rowTitle: { fontSize: 14, fontWeight: "900" },
   rowLine: { fontSize: 12, lineHeight: 17 },

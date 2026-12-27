@@ -85,7 +85,7 @@ export default function RequestsScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <StatusBar style="light" />
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag"
         ref={listRef}
         data={visibleData}
         keyExtractor={(item) => String(item.id)}

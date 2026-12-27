@@ -95,7 +95,7 @@ export default function RequestDetailScreen() {
         subtitle={item.createdAt.toLocaleString("pt-BR")}
       />
       <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" contentContainerStyle={styles.content}>
           <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.muted }]}>Solicitante</Text>
             <Text style={[styles.value, { color: colors.foreground }]}>

@@ -29,7 +29,7 @@ export default function NeighborhoodsAdmin() {
         <Pressable disabled={name.trim().length < 2 || add.isPending} onPress={() => add.mutate({ name, area })} style={[styles.addBtn, { backgroundColor: colors.primary, opacity: name.trim().length < 2 ? 0.5 : 1 }]}><Text style={{ color: "#FFFFFF", fontWeight: "900" }}>Adicionar</Text></Pressable>
       </View>
       {list.isLoading || list.error ? <QueryState colors={colors} loading={list.isLoading} error={list.error} onRetry={() => void list.refetch()} /> : (
-        <FlatList data={list.data} keyExtractor={(item) => String(item.id)} contentContainerStyle={{ paddingBottom: 40, gap: 8 }} renderItem={({ item }) => (
+        <FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" data={list.data} keyExtractor={(item) => String(item.id)} contentContainerStyle={{ paddingBottom: 40, gap: 8 }} renderItem={({ item }) => (
           <View style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <View style={{ flex: 1 }}><Text style={{ color: colors.foreground, fontWeight: "800", fontSize: 15 }}>{item.name}</Text><Text style={{ color: colors.muted, fontSize: 12 }}>{item.area} • origem: {item.source}</Text></View>
             <Switch value={item.active} onValueChange={(active) => setActive.mutate({ id: item.id, active })} trackColor={{ true: colors.primary }} />

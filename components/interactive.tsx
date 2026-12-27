@@ -44,7 +44,7 @@ export function OnboardingCard({step}:{step:number}){
 
 export function UrgentCarousel({items,onPress}:{items:{id:number;title:string;content:string;category:string;neighborhood?:string|null}[];onPress:()=>void}){
  const colors=useColors(); const [idx,setIdx]=useState(0); if(!items.length) return null;
- return <View><ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} onMomentumScrollEnd={e=>setIdx(Math.round(e.nativeEvent.contentOffset.x/300))} contentContainerStyle={{gap:12,paddingRight:18}}>
+ return <View><ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag" horizontal pagingEnabled showsHorizontalScrollIndicator={false} onMomentumScrollEnd={e=>setIdx(Math.round(e.nativeEvent.contentOffset.x/300))} contentContainerStyle={{gap:12,paddingRight:18}}>
  {items.map((a,i)=><Pressable key={a.id} onPress={onPress} style={{width:300,borderRadius:26,padding:18,minHeight:150,backgroundColor:i%2?colors.primary:"#062B5E"}}>
   <Text style={{color:"#FFD166",fontWeight:"900",fontSize:11}}>{a.category==="urgent"||a.category==="civil_defense"?"🚨 URGENTE":"📢 COMUNICADO"}{a.neighborhood?` • ${a.neighborhood}`:""}</Text>
   <Text style={{color:"#fff",fontWeight:"900",fontSize:20,marginTop:8}} numberOfLines={2}>{a.title}</Text>

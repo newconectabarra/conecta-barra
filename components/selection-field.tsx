@@ -49,7 +49,7 @@ export function SelectionField<T extends string>({
         onPress={() => setVisible(true)}
         style={({ pressed }) => [
           styles.field,
-          { backgroundColor: value ? "#EAF4FF" : colors.surface, borderColor: colors.border },
+          { backgroundColor: colors.surface, borderColor: value ? colors.primary : colors.border },
           disabled && styles.disabled,
           pressed && !disabled && styles.pressed,
         ]}
@@ -70,10 +70,9 @@ export function SelectionField<T extends string>({
                 <Text style={[styles.closeText, { color: colors.foreground }]}>×</Text>
               </Pressable>
             </View>
-            <FlatList
+            <FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag"
               data={options as SelectionOption<T>[]}
               keyExtractor={(item) => item.value}
-              keyboardShouldPersistTaps="handled"
               style={styles.list}
               ListEmptyComponent={<Text style={[styles.empty, { color: colors.muted }]}>{emptyText}</Text>}
               renderItem={({ item }) => {
@@ -83,10 +82,10 @@ export function SelectionField<T extends string>({
                     accessibilityRole="radio"
                     accessibilityState={{ selected }}
                     onPress={() => select(item.value)}
-                    style={[styles.option, { borderBottomColor: colors.border }, selected && { backgroundColor: "#EAF4FF", borderColor: colors.primary }]}
+                    style={[styles.option, { borderBottomColor: colors.border }, selected && { backgroundColor: colors.primary, borderColor: colors.primary }]}
                   >
-                    <Text style={[styles.optionText, { color: "#000000" }]}>{item.label}</Text>
-                    {selected ? <Text style={[styles.check, { color: colors.primary }]}>✓</Text> : null}
+                    <Text style={[styles.optionText, { color: selected ? "#FFFFFF" : colors.foreground }]}>{item.label}</Text>
+                    {selected ? <Text style={[styles.check, { color: "#FFFFFF" }]}>✓</Text> : null}
                   </Pressable>
                 );
               }}

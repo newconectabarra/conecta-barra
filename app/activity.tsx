@@ -132,7 +132,7 @@ export default function ActivityScreen() {
     <ScreenContainer className="px-0 pt-0" edges={["left", "right", "bottom"]}>
 <PageHeader kicker="LINHA DO TEMPO" title="Minha atividade" subtitle="Tudo o que você enviou e recebeu." />
 <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 14 }}>
-      <FlatList
+      <FlatList keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets keyboardDismissMode="on-drag"
         data={timeline}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}

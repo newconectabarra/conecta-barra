@@ -190,7 +190,7 @@ export default function LoginScreen() {
   if (verificationVisible) {
     return (
       <ScreenContainer className="px-5 pt-8" containerClassName="bg-background">
-        <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : "height"} keyboardVerticalOffset={Platform.OS === "ios" ? 12 : 0}><ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
+        <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={Platform.OS === "ios" ? 12 : 0}><ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
           <View style={styles.verificationCard}>
             <Text style={[styles.verificationTitle, { color: colors.foreground }]}>Confirme seu e-mail</Text>
             <Text style={[styles.verificationText, { color: colors.muted }]}>Enviamos um código de 6 dígitos para {email || "o e-mail do seu cadastro"}. Digite-o abaixo para validar o cadastro.</Text>
@@ -209,7 +209,7 @@ export default function LoginScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <StatusBar style="light" />
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" showsVerticalScrollIndicator={false}>
           <LinearGradient colors={BRAND.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={ns.hero}>
             <View style={ns.heroBubble} />
